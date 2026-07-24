@@ -105,6 +105,7 @@ class SubmitAnswerView(APIView):
                 'overall_score': evaluation.get('overall_score', 0),
                 'strengths': evaluation.get('strengths', []),
                 'improvements': evaluation.get('improvements', []),
+                'ideal_answer_summary': evaluation.get('ideal_answer_summary', ''),
             }
         )
 
@@ -152,6 +153,7 @@ class CompleteInterviewView(APIView):
         session.communication_score = report.get('communication_score', 0)
         session.confidence_trend = report.get('confidence_trend', 'steady')
         session.ai_suggestions = report.get('ai_suggestions', [])
+        session.verdict = report.get('verdict', '')
         session.save()
 
         return Response(InterviewSessionSerializer(session).data)

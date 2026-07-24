@@ -37,6 +37,7 @@ class InterviewSession(models.Model):
     communication_score = models.IntegerField(null=True, blank=True)
     confidence_trend = models.CharField(max_length=20, blank=True, null=True)
     ai_suggestions = models.JSONField(default=list, blank=True)
+    verdict = models.CharField(max_length=500, blank=True, null=True)  # Groq's one-line hiring verdict
 
     class Meta:
         ordering = ['-started_at']
@@ -88,6 +89,7 @@ class InterviewAnswer(models.Model):
     overall_score = models.IntegerField(default=0)
     strengths = models.JSONField(default=list, blank=True)
     improvements = models.JSONField(default=list, blank=True)
+    ideal_answer_summary = models.TextField(blank=True, null=True)  # AI hint for the ideal answer
 
     def __str__(self):
         return f"Answer to {self.question}"
